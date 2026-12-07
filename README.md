@@ -66,7 +66,13 @@ Manual verification in Firefox after installation:
 2. Place `userChrome.css` and `userContent.css` into your Firefox profile `chrome` folder.
 3. Restart Firefox.
 
-The `userContent.css` rules include a native static terminal background for
-Firefox's built-in `about:newtab` and `about:home`. It persists across browser
+The `userContent.css` rules include a nearly black background with a subtle,
+static green radial glow for Firefox's built-in `about:newtab` and `about:home`.
+It uses no grid, scanlines or animation. It persists across browser
 restarts and keeps Firefox's own search field, shortcut icons, context menus,
 and customization controls. No extension or Mozilla signing is required.
+
+Shortcut menu buttons appear on hover, keyboard focus or while their menu is
+open. They retain Firefox's native three-dot icon without the theme's input
+border. The page styles apply only to built-in `about:` pages; extension pages
+keep their own colors and controls.
