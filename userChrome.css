@@ -131,6 +131,34 @@
 #searchbar {
   --toolbar-field-background-color: #000000 !important;
   --toolbar-field-focus-background-color: #000000 !important;
+  --toolbar-field-background-color-focus: #000000 !important;
+  --toolbar-field-border-color: var(--status-dim) !important;
+  --toolbar-field-border-color-focus: var(--status-normal) !important;
+  --toolbar-field-focus-border-color: var(--status-normal) !important;
+  --toolbar-field-color: var(--term-text-strong) !important;
+  --toolbar-field-color-focus: var(--term-text-strong) !important;
+  --urlbar-background-color: #000000 !important;
+  --urlbar-background-color-focus: #000000 !important;
+  --urlbar-box-background-color: var(--term-bg-soft) !important;
+  --urlbar-box-background-color-focus: #163522 !important;
+  --urlbar-box-background-color-hover: #163522 !important;
+  --urlbar-box-background-color-active: #20462a !important;
+  --urlbar-box-text-color: var(--term-text) !important;
+  --urlbar-box-text-color-focus: var(--term-text-strong) !important;
+  --urlbar-box-text-color-hover: var(--term-text-strong) !important;
+  --urlbar-box-text-color-active: var(--term-text-strong) !important;
+}
+
+/* Current Firefox uses classes here, older releases used the IDs below.
+   Keep background-image intact: Firefox uses it to signal remote automation. */
+#urlbar > .urlbar-background {
+  background-color: #000000 !important;
+  border-radius: var(--term-ui-radius) !important;
+}
+
+#urlbar .urlbar-input-container,
+#urlbar .urlbar-input {
+  background-color: #000000 !important;
 }
 
 #urlbar-input-container,
@@ -156,8 +184,16 @@
   background: #000000 !important;
 }
 
-#urlbar[focused="true"] > #urlbar-background {
-  box-shadow: 0 0 0 var(--term-line-width) var(--status-normal), 0 0 var(--term-focus-glow) color-mix(in srgb, var(--status-normal) 50%, transparent) !important;
+/* Keep the address field plain in both focused and idle states. */
+#urlbar > :is(#urlbar-background, .urlbar-background),
+#urlbar:is([focused], [open]) > :is(#urlbar-background, .urlbar-background) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#urlbar > :is(#urlbar-input-container, .urlbar-input-container) {
+  border-color: transparent !important;
+  outline: none !important;
 }
 
 /* URL bar results dropdown */

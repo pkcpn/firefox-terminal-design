@@ -2,6 +2,20 @@
 
 A custom Firefox theme setup using `userChrome.css` and `userContent.css` with a dark terminal-inspired style.
 
+## Preview
+
+Real screenshots from Firefox 161 on Windows, using a separate demo profile with
+public example tabs and bookmarks. No personal browsing data is included. Click
+a thumbnail to open the full-size image. The previews and full-size views use
+the same lossless WebP files in `screenshots/`, without duplicate thumbnails.
+
+| Browser overview | Full-size pinned tab | Static new-tab background |
+| --- | --- | --- |
+| <a href="screenshots/browser-overview.webp"><img src="screenshots/browser-overview.webp" width="280" alt="Firefox terminal theme with Google, Wikipedia and YouTube tabs and five example bookmarks"></a> | <a href="screenshots/pinned-tabs.webp"><img src="screenshots/pinned-tabs.webp" width="280" alt="Wikipedia pinned at normal tab width, with a visible title and no close button"></a> | <a href="screenshots/new-tab.webp"><img src="screenshots/new-tab.webp" width="280" alt="Native Firefox new-tab page showing the static dark green background"></a> |
+
+The new-tab preview shows the background alone, with search and shortcuts turned
+off in the demo profile. The theme itself preserves Firefox's native controls.
+
 ## Files
 
 - `userChrome.css` – styles Firefox browser UI (tabs, toolbar, sidebar, menus)
