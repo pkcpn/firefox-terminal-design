@@ -12,8 +12,8 @@
   --term-rail-width: 5px !important;
   --term-rail-radius: 999px !important;
   --term-tab-inactive-bg: color-mix(in srgb, var(--term-bg) 95%, var(--term-line) 5%) !important;
-  --term-tab-hover-bg: color-mix(in srgb, var(--term-bg) 74%, var(--term-line) 26%) !important;
-  --term-tab-active-bg: color-mix(in srgb, var(--term-bg) 38%, var(--term-line) 62%) !important;
+  --term-tab-hover-bg: color-mix(in srgb, var(--term-bg) 88%, var(--term-line) 12%) !important;
+  --term-tab-active-bg: color-mix(in srgb, var(--term-bg) 78%, var(--term-line) 22%) !important;
   --term-ui-radius: 10px !important;
   --term-ui-gap: 8px !important;
   --term-bookmarks-pad-y: 8px !important;
@@ -131,6 +131,34 @@
 #searchbar {
   --toolbar-field-background-color: #000000 !important;
   --toolbar-field-focus-background-color: #000000 !important;
+  --toolbar-field-background-color-focus: #000000 !important;
+  --toolbar-field-border-color: var(--status-dim) !important;
+  --toolbar-field-border-color-focus: var(--status-normal) !important;
+  --toolbar-field-focus-border-color: var(--status-normal) !important;
+  --toolbar-field-color: var(--term-text-strong) !important;
+  --toolbar-field-color-focus: var(--term-text-strong) !important;
+  --urlbar-background-color: #000000 !important;
+  --urlbar-background-color-focus: #000000 !important;
+  --urlbar-box-background-color: var(--term-bg-soft) !important;
+  --urlbar-box-background-color-focus: #163522 !important;
+  --urlbar-box-background-color-hover: #163522 !important;
+  --urlbar-box-background-color-active: #20462a !important;
+  --urlbar-box-text-color: var(--term-text) !important;
+  --urlbar-box-text-color-focus: var(--term-text-strong) !important;
+  --urlbar-box-text-color-hover: var(--term-text-strong) !important;
+  --urlbar-box-text-color-active: var(--term-text-strong) !important;
+}
+
+/* Current Firefox uses classes here, older releases used the IDs below.
+   Keep background-image intact: Firefox uses it to signal remote automation. */
+#urlbar > .urlbar-background {
+  background-color: #000000 !important;
+  border-radius: var(--term-ui-radius) !important;
+}
+
+#urlbar .urlbar-input-container,
+#urlbar .urlbar-input {
+  background-color: #000000 !important;
 }
 
 #urlbar-input-container,
@@ -156,8 +184,16 @@
   background: #000000 !important;
 }
 
-#urlbar[focused="true"] > #urlbar-background {
-  box-shadow: 0 0 0 var(--term-line-width) var(--status-normal), 0 0 var(--term-focus-glow) color-mix(in srgb, var(--status-normal) 50%, transparent) !important;
+/* Keep the address field plain in both focused and idle states. */
+#urlbar > :is(#urlbar-background, .urlbar-background),
+#urlbar:is([focused], [open]) > :is(#urlbar-background, .urlbar-background) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#urlbar > :is(#urlbar-input-container, .urlbar-input-container) {
+  border-color: transparent !important;
+  outline: none !important;
 }
 
 /* URL bar results dropdown */
@@ -193,6 +229,28 @@
 }
 
 /* Tabs */
+/* Horizontal pinned tabs keep a normal full-size hit area and a visible title.
+   Use Firefox's normal maximum tab width; leave vertical tabs to Firefox. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[pinned] {
+  width: var(--tab-max-width, 225px) !important;
+  min-width: var(--tab-max-width, 225px) !important;
+  max-width: var(--tab-max-width, 225px) !important;
+  flex: 0 0 var(--tab-max-width, 225px) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[pinned] .tab-label-container {
+  width: auto !important;
+  display: flex !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[pinned] .tab-icon-stack {
+  margin-inline-end: 5.5px !important;
+}
+
+.tabbrowser-tab[pinned] .tab-close-button {
+  display: none !important;
+}
+
 .tabbrowser-tab {
   color: var(--term-text) !important;
   font-family: "Cascadia Mono", "JetBrains Mono", "Consolas", monospace !important;
@@ -216,47 +274,53 @@
   transition: background var(--term-hover-ms) ease, border-color var(--term-hover-ms) ease, box-shadow var(--term-hover-ms) ease !important;
 }
 
-.tabbrowser-tab:hover .tab-background {
+.tabbrowser-tab:not([selected]):not([visuallyselected]):hover .tab-background {
   border-color: transparent !important;
 }
 
-.tabbrowser-tab:hover .tab-content {
+.tabbrowser-tab:not([selected]):not([visuallyselected]):hover .tab-content {
   border-color: var(--status-dim) !important;
   background: var(--term-tab-hover-bg) !important;
 }
 
-.tabbrowser-tab[selected="true"] .tab-background,
-.tabbrowser-tab[visuallyselected="true"] .tab-background {
-  border-color: transparent !important;
-}
-
-.tabbrowser-tab[selected="true"] .tab-content,
-.tabbrowser-tab[visuallyselected="true"] .tab-content {
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[visuallyselected] .tab-background {
+  background: transparent !important;
   border-color: var(--status-normal) !important;
-  background: var(--term-tab-active-bg) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--status-normal) 86%, #ffffff 14%), 0 0 var(--term-tab-glow) color-mix(in srgb, var(--status-normal) 60%, transparent) !important;
 }
 
-.tabbrowser-tab[selected="true"] .tab-content::after,
-.tabbrowser-tab[visuallyselected="true"] .tab-content::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 8px !important;
-  right: 8px !important;
-  bottom: 2px !important;
-  height: 3px !important;
-  border-radius: 3px !important;
-  background: color-mix(in srgb, var(--status-normal) 92%, #ffffff 8%) !important;
+.tabbrowser-tab[selected] .tab-content,
+.tabbrowser-tab[visuallyselected] .tab-content {
+  border-color: var(--status-normal) !important;
+  background: #163522 !important;
+  box-shadow: inset 0 -3px 0 var(--status-normal), 0 0 0 1px color-mix(in srgb, var(--status-normal) 42%, transparent) !important;
 }
 
-.tabbrowser-tab[selected="true"] .tab-label,
-.tabbrowser-tab[visuallyselected="true"] .tab-label {
+/* Firefox can expose the active state on the tab or its inner stack. Keep the
+   highlight visible at every layer so theme updates do not hide it. */
+.tabbrowser-tab:is([selected], [visuallyselected]),
+.tabbrowser-tab:is([selected], [visuallyselected]) > .tab-stack,
+.tabbrowser-tab:is([selected], [visuallyselected]) > .tab-stack > .tab-background,
+.tabbrowser-tab:is([selected], [visuallyselected]) > .tab-stack > .tab-content {
+  background-color: #163522 !important;
+  border-color: var(--status-normal) !important;
+  /* The outer tab and stack also paint the active fill. Round every layer so
+     their square corners do not show behind the rounded content and border. */
+  border-radius: var(--term-ui-radius) !important;
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected]) > .tab-stack > .tab-content {
+  box-shadow: inset 0 -3px 0 var(--status-normal), 0 0 0 1px var(--status-normal) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab[visuallyselected] .tab-label {
   color: var(--term-text-strong) !important;
   font-weight: 700 !important;
-  text-shadow: 0 0 8px color-mix(in srgb, var(--term-line) 55%, transparent) !important;
+  text-shadow: none !important;
 }
 
-.tabbrowser-tab:not([selected="true"]):not([visuallyselected="true"]) .tab-label {
+.tabbrowser-tab:not([selected]):not([visuallyselected]) .tab-label {
   color: color-mix(in srgb, var(--term-text) 72%, #000000 28%) !important;
 }
 
@@ -318,6 +382,30 @@ menu[_moz-menuactive="true"],
 menuitem[_moz-menuactive="true"] {
   background: color-mix(in srgb, var(--term-bg) 72%, var(--status-normal) 28%) !important;
   color: var(--term-text-strong) !important;
+}
+
+/* Minimal page context menu for links, images and selected text.
+   Firefox still decides which actions apply: never force hidden items visible.
+   Leave editable fields alone, including disabled Paste on an empty clipboard.
+   Empty-page, media, tab, toolbar and bookmark menus keep their normal actions. */
+#contentAreaContextMenu:has(
+  > :is(
+    #context-copylink,
+    #context-copyemail,
+    #context-copyimage,
+    #context-copyimage-contents,
+    #context-copy:not([disabled="true"])
+  ):not([hidden])
+):not(:has(> #context-paste:not([hidden]))) > :not(
+  #context-openlinkintab,
+  #context-copy,
+  #context-copylink,
+  #context-copyemail,
+  #context-saveimage,
+  #context-copyimage-contents,
+  #context-copyimage
+) {
+  display: none !important;
 }
 
 /* Left sidebar launcher (Bookmarks / History / Synced Tabs) */

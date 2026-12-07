@@ -1,5 +1,5 @@
 /* Terminal-style theming for built-in Firefox pages */
-@-moz-document url-prefix("about:"), url-prefix("moz-extension://") {
+@-moz-document url-prefix("about:") {
   :root {
     color-scheme: dark !important;
     --status-normal: #39ff14 !important;
@@ -8,20 +8,20 @@
   }
 
   html,
-  body {
+  html body {
     background: #050805 !important;
     color: #b6ff9f !important;
     font-family: "Cascadia Mono", "JetBrains Mono", "Consolas", monospace !important;
   }
 
-  a {
+  html a {
     color: #74ff58 !important;
   }
 
-  input,
-  textarea,
-  select,
-  button {
+  html input,
+  html textarea,
+  html select,
+  html button:not(.context-menu-button) {
     background: #000000 !important;
     color: #d7ffc8 !important;
     border: 2px solid var(--status-normal) !important;
@@ -53,8 +53,39 @@
   }
 
   body {
+    position: relative !important;
+    isolation: isolate !important;
     background: #050805 !important;
     color: #b6ff9f !important;
+  }
+
+  /* Quiet, static light behind the native search area. */
+  body::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background-color: #050805 !important;
+    background-image: radial-gradient(
+      ellipse 70% 55% at 50% 35%,
+      rgba(66, 122, 64, 0.12),
+      transparent 75%
+    ) !important;
+  }
+
+  .outer-wrapper,
+  .main-content,
+  .body-wrapper,
+  .search-wrapper,
+  .top-sites-list {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .outer-wrapper,
+  .main-content {
+    background: transparent !important;
   }
 
   /* Search field */
@@ -109,12 +140,30 @@
   }
 
   .top-site-outer .context-menu-button {
-    opacity: 0.6 !important;
+    border: none !important;
+    color: var(--status-normal) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
     transition: opacity 120ms ease !important;
   }
 
-  .top-site-outer:hover .context-menu-button {
+  .top-site-outer:hover .context-menu-button,
+  .top-site-outer:focus-within .context-menu-button,
+  .top-site-outer.active .context-menu-button,
+  .top-site-outer .context-menu-button[aria-expanded="true"] {
     opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .top-site-outer .context-menu-button:focus-visible {
+    outline: 2px solid var(--status-normal) !important;
+    outline-offset: 2px !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .top-site-outer .context-menu-button {
+      transition: none !important;
+    }
   }
 
   .top-site-outer .top-site-inner > a {
